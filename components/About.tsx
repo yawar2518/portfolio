@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative py-32 pl-6 md:pr-16 bg-bg/60 backdrop-blur-sm"
+      className="relative py-32 px-6 md:pr-16 bg-bg/60 backdrop-blur-sm"
     >
       <div className="max-w-5xl mx-auto">
         <motion.div
@@ -28,7 +28,7 @@ export default function About() {
             className="aspect-[3/4] bg-bg-surface border border-border rounded-sm overflow-hidden relative"
           >
             <Image
-              src="/headshot.png"
+              src="/headshot_transparent.png"
               alt="Yawar Abbas"
               fill
               className="object-cover"
