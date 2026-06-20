@@ -1,0 +1,78 @@
+@import url('https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    @apply bg-amber/30 text-ink;
+  }
+
+  /* Custom scrollbar — quiet, satellite-grade */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bg-surface;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-dim;
+  }
+}
+
+@layer utilities {
+  .display-text {
+    @apply font-display tracking-tightest leading-[0.95];
+  }
+
+  /* Mapbox: kill the default attribution badge clutter on the hero */
+  .mapboxgl-ctrl-bottom-left,
+  .mapboxgl-ctrl-bottom-right {
+    @apply opacity-30 hover:opacity-100 transition-opacity;
+  }
+
+  /* Subtle radial vignette around the map so text stays readable */
+  .map-vignette::after {
+    content: "";
+    @apply absolute inset-0 pointer-events-none;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba(5, 8, 17, 0.55) 70%,
+      rgba(5, 8, 17, 0.85) 100%
+    );
+  }
+
+  /* Star-like dot pulse for project pins */
+  .pin-glow {
+    box-shadow: 0 0 0 0 rgba(255, 181, 71, 0.7);
+    animation: pin-pulse 2.2s ease-out infinite;
+  }
+
+  @keyframes pin-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 181, 71, 0.7);
+    }
+    100% {
+      box-shadow: 0 0 0 20px rgba(255, 181, 71, 0);
+    }
+  }
+}
